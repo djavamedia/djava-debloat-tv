@@ -23,7 +23,9 @@ STB operator biasanya membawa aplikasi bawaan provider, layanan iklan, dan aplik
 4. **Disable** — paket dinonaktifkan satu per satu; yang berhasil dicatat ke file restore.
 5. **Restore** — kapan pun, jalankan restore untuk menghidupkan kembali semuanya.
 
-Yang **tidak pernah** disentuh script: launcher/home bawaan, keyboard (IME), Play Store, Play Services, dan paket sistem inti. Menonaktifkan itu bisa membuat STB tidak bisa dipakai.
+Yang **tidak pernah** disentuh script: launcher/home bawaan, keyboard (IME), Play Services, Setelan, SystemUI, dan paket sistem inti. Menonaktifkan itu bisa membuat STB tidak bisa dipakai.
+
+**Google Play Store ikut off.** Daftar paket memuat `com.android.vending`, jadi saat debloat Play Store ikut dinonaktifkan (tetap ditanya konfirmasi dulu seperti paket lain). Selama Play Store off, aplikasi tidak bisa di-update dari Play Store dan ikonnya hilang dari home — pasang/update aplikasi lewat Djava Store atau file APK. Play Services (`com.google.android.gms`) sengaja **tetap dilindungi dan tidak ikut off**, karena banyak aplikasi bergantung padanya; menonaktifkannya bisa membuat aplikasi lain error.
 
 ## Persiapan
 
@@ -66,7 +68,12 @@ tools\restore.bat 192.168.1.50
 bash tools/restore.sh 192.168.1.50
 ```
 
-Restore menghidupkan kembali semua paket yang tercatat di file backup terakhir. Kamu juga bisa menunjuk file catatan tertentu sebagai argumen kedua.
+Restore menghidupkan kembali semua paket yang tercatat di file backup terakhir, termasuk Play Store. Kamu juga bisa menunjuk file catatan tertentu sebagai argumen kedua. Mau menghidupkan Play Store saja tanpa restore semuanya:
+
+```bash
+adb connect 192.168.1.50:5555
+adb shell pm enable com.android.vending
+```
 
 ## Daftar paket
 
@@ -87,7 +94,7 @@ Tidak mau menjalankan script manual? Buka repo ini di asisten AI coding (Claude 
 
 - **Backup dulu.** Script sudah melakukannya otomatis; jangan hapus folder `backup/` sebelum kamu yakin hasilnya enak dipakai.
 - Disable bukan uninstall: aplikasi bisa dihidupkan lagi kapan pun, termasuk setelah update firmware sebagian paket bisa aktif kembali sendiri — jalankan script lagi bila perlu.
-- Jangan menonaktifkan launcher, keyboard, atau layanan Google inti dari daftar buatan sendiri. Repo ini sengaja tidak memasukkannya.
+- Jangan menonaktifkan launcher, keyboard, Play Services, atau layanan Google inti dari daftar buatan sendiri. Repo ini sengaja tidak memasukkannya (Play Store satu-satunya pengecualian, dan itu bisa dihidupkan lagi lewat restore).
 - Lakukan atas risiko sendiri. Bila ragu pada satu paket, jawab `n` saat ditanya.
 
 ## Djava Store

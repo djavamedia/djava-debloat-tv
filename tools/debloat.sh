@@ -15,7 +15,9 @@ if [ ! -f "$LIST" ]; then echo "File daftar tidak ada: $LIST"; exit 1; fi
 command -v adb >/dev/null || { echo "adb tidak ditemukan. Pasang platform-tools dulu."; exit 1; }
 
 # Paket yang tidak boleh disentuh walau ada di daftar buatan sendiri.
-DILARANG="com.android.launcher com.android.launcher3 com.google.android.tvlauncher com.google.android.apps.tv.launcherx com.android.inputmethod.latin com.google.android.inputmethod.latin com.android.vending com.google.android.gms com.android.settings com.android.systemui android"
+# Play Store (com.android.vending) sengaja TIDAK dilindungi: ikut off saat debloat.
+# Play Services (com.google.android.gms) tetap dilindungi, banyak aplikasi bergantung padanya.
+DILARANG="com.android.launcher com.android.launcher3 com.google.android.tvlauncher com.google.android.apps.tv.launcherx com.android.inputmethod.latin com.google.android.inputmethod.latin com.google.android.gms com.android.settings com.android.systemui android"
 
 echo "Menyambung ke $IP:5555 ..."
 adb connect "$IP:5555"
