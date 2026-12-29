@@ -1,0 +1,3 @@
+# Backup perangkat pengguna tidak ikut repo
+backup/
+*.log
