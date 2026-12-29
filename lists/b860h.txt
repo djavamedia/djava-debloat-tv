@@ -1,0 +1,22 @@
+# Djava Debloat TV - ZTE B860H
+# Daftar aman dari tool debloat Djava yang sudah dipakai di B860H OS 9.
+# Aplikasi Google yang jarang dibuka di TV
+com.google.android.videos
+com.google.android.music
+com.google.android.apps.youtube.music
+com.google.android.apps.books
+com.google.android.apps.magazines
+com.google.android.apps.games
+com.google.android.play.games
+# Layanan tambahan yang tidak dibutuhkan home TV
+com.google.android.feedback
+com.netflix.partner.activation
+com.android.printspooler
+com.android.dreams.basic
+com.google.android.apps.tv.dreamx
+# Aksesibilitas bawaan; lewati bila ada anggota keluarga yang memakainya
+com.google.android.marvin.talkback
+# Aplikasi bawaan operator di sebagian firmware B860H
+# perlu cek per varian firmware sebelum dinonaktifkan
+com.indihome.appstore # perlu cek
+com.telkom.iptv # perlu cek
